@@ -1,37 +1,48 @@
 "use client";
+
+import React from "react";
 import { motion } from "framer-motion";
-import { FaArrowRight } from "react-icons/fa";
+import { ArrowUpRight, BookOpen } from "lucide-react";
+import { FaMedium } from "react-icons/fa";
+import SectionHeader from "./SectionHeader";
 
 const blogs = [
   {
     title:
       "Augmenting Reality with Embedded Systems: Crafting Smart Wearables for AR",
     description:
-      "Imagine slipping on a pair of sleek glasses that overlay digital instructions on a machine you’re fixing, or wearing a fitness band...",
+      "Imagine slipping on a pair of sleek glasses that overlay digital instructions on a machine you’re fixing, or wearing a smart band that responds in real time — exploring how embedded hardware powers modern AR wearables.",
     link: "https://medium.com/@heshanmaduwantha2020/augmenting-reality-with-embedded-systems-crafting-smart-wearables-for-ar-ae70b50d1f19",
+    platform: "Medium",
+    tag: "Embedded & AR",
   },
 ];
 
 export default function Blogs() {
   return (
-    <section
-      id="blogs"
-      className="py-20 bg-gradient-to-b from-gray-950 via-gray-900 to-black text-white"
-    >
-      <div className="max-w-6xl mx-auto px-6 text-center">
-        {/* Title */}
-        <motion.h2
-          className="text-3xl md:text-4xl font-extrabold text-center mb-10 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent drop-shadow-lg"
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          Blogs & Articles
-        </motion.h2>
+    <section id="blogs" className="relative py-24 md:py-32 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <SectionHeader
+            index="07"
+            eyebrow="Writing"
+            title="Articles & technical notes."
+            subtitle="Thoughts on software engineering, embedded hardware, and emerging technologies."
+          />
+          <a
+            href="https://medium.com/@heshanmaduwantha2020"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 self-start md:self-auto mb-10 md:mb-16 px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-200 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-sky-400/35 transition-all shrink-0"
+          >
+            <FaMedium className="w-4 h-4" />
+            Follow on Medium
+            <ArrowUpRight className="w-4 h-4 text-sky-400" />
+          </a>
+        </div>
 
-        {/* Blogs Grid */}
         <div
-          className={`grid gap-10 ${
+          className={`grid gap-6 ${
             blogs.length === 1
               ? "grid-cols-1"
               : blogs.length === 2
@@ -41,37 +52,43 @@ export default function Blogs() {
         >
           {blogs.map((blog, index) => (
             <motion.a
-              key={index}
+              key={blog.title}
               href={blog.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative group p-8 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 shadow-lg text-left overflow-hidden"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.98 }}
-              initial={{ opacity: 0, y: 60 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              className="group glass-panel glass-panel-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden"
             >
-              {/* Gradient Overlay Glow */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/20 via-pink-500/10 to-indigo-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-400/20">
+                      <BookOpen className="w-3.5 h-3.5" />
+                      {blog.tag}
+                    </span>
+                    <span className="font-mono text-xs text-zinc-500">
+                      {blog.platform}
+                    </span>
+                  </div>
+                  <ArrowUpRight className="w-5 h-5 text-zinc-500 group-hover:text-sky-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
 
-              {/* Blog Title */}
-              <h3 className="text-2xl font-bold mb-4 relative z-10 group-hover:text-indigo-300 transition-colors">
-                {blog.title}
-              </h3>
+                <h3 className="text-xl sm:text-2xl font-semibold text-white group-hover:text-sky-300 transition-colors tracking-tight leading-snug">
+                  {blog.title}
+                </h3>
 
-              {/* Description */}
-              <p className="text-gray-300 mb-6 relative z-10 leading-relaxed">
-                {blog.description}
-              </p>
+                <p className="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed max-w-3xl">
+                  {blog.description}
+                </p>
+              </div>
 
-              {/* Read More Button */}
-              <span className="flex items-center gap-2 text-indigo-400 font-semibold relative z-10 group-hover:gap-4 transition-all">
-                Read More <FaArrowRight className="text-sm" />
-              </span>
-
-              {/* Hover Border Glow */}
-              <div className="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-indigo-400/60 transition duration-500"></div>
+              <div className="mt-6 pt-5 border-t border-white/[0.06] inline-flex items-center gap-2 text-sm font-medium text-sky-300">
+                Read article
+                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
             </motion.a>
           ))}
         </div>
