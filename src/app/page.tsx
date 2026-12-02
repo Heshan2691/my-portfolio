@@ -1,5 +1,6 @@
-import AboutMe from "./components/AboutMe";
 import Hero from "./components/Hero/Hero";
+import AboutMe from "./components/AboutMe";
+import Experience from "./components/Experience";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Education from "./components/Education";
@@ -10,12 +11,10 @@ import Contact from "./components/Contact";
 
 export default function Home() {
   return (
-    <main>
-      {/* Hero Section */}
+    <main className="relative overflow-x-hidden">
       <Hero />
-
-      {/* About Me Section */}
       <AboutMe />
+      <Experience />
       <Skills />
       <Projects />
       <Education />

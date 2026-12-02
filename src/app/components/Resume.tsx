@@ -1,107 +1,99 @@
 "use client";
 
+import React from "react";
 import { motion } from "framer-motion";
-import { FaDownload } from "react-icons/fa";
+import { Download, ExternalLink, FileText, CheckCircle2 } from "lucide-react";
+import SectionHeader from "./SectionHeader";
 
-const Resume = () => {
+const resumeHighlights = [
+  "Software Engineering & Internship Experience",
+  "Full-Stack, AI/ML & Cloud Technical Skills",
+  "University of Moratuwa Academic Credentials",
+  "Leadership, Volunteering & Open Source",
+];
+
+export default function Resume() {
   return (
-    <section
-      id="resume"
-      className="py-20 bg-gradient-to-b from-gray-950 via-gray-900 to-black text-white overflow-hidden"
-    >
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-          {/* Content (Left Side) */}
-          <div className="text-left order-2 lg:order-1">
-            {/* Heading */}
-            <motion.h2
-              className="text-3xl md:text-4xl font-extrabold text-left mb-10 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent drop-shadow-lg"
-              initial={{ opacity: 0, y: -30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              Resume / CV
-            </motion.h2>
+    <section id="resume" className="relative py-24 md:py-32 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto">
+        <div className="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 overflow-hidden relative">
+          {/* Subtle top highlight */}
+          <div
+            aria-hidden="true"
+            className="absolute top-0 left-1/4 right-1/4 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent"
+          />
 
-            {/* Description */}
-            <motion.p
-              className="text-lg text-gray-300 mb-8"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.9, delay: 0.2 }}
-            >
-              Download my latest resume to learn more about my professional
-              journey, skills, and experiences in detail. I&apos;ve highlighted
-              my technical expertise, project accomplishments, and career
-              milestones.
-            </motion.p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left Content */}
+            <div className="lg:col-span-6">
+              <SectionHeader
+                index="08"
+                eyebrow="Curriculum Vitae"
+                title="Download my resume."
+                subtitle="A concise snapshot of my engineering experience, technical stack, projects, and education."
+              />
 
-            {/* Features */}
-            <motion.ul
-              className="space-y-3 mb-8"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              {[
-                "Professional Experience",
-                "Technical Skills",
-                "Education",
-                "Certifications",
-              ].map((item, index) => (
-                <li key={index} className="flex items-center gap-3">
-                  <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-                  <span className="text-gray-300">{item}</span>
-                </li>
-              ))}
-            </motion.ul>
+              <ul className="space-y-3 -mt-6 mb-8">
+                {resumeHighlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-3 text-sm text-zinc-300"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-            {/* Download Button */}
+              <div className="flex flex-wrap items-center gap-3.5">
+                <a
+                  href="/cv/Heshan_Yatigammana.pdf"
+                  download
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-medium text-slate-950 bg-gradient-to-r from-sky-300 via-sky-400 to-indigo-400 hover:brightness-110 shadow-[0_0_28px_-6px_rgba(56,189,248,0.6)] transition-all"
+                >
+                  <Download className="w-4 h-4" />
+                  Download PDF
+                </a>
+
+                <a
+                  href="/cv/Heshan_Yatigammana.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-medium text-zinc-200 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-sky-400/35 transition-all"
+                >
+                  <FileText className="w-4 h-4 text-sky-400" />
+                  Preview in Browser
+                  <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+                </a>
+              </div>
+            </div>
+
+            {/* Right Interactive 3D Keyboard (blends directly into background) */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.6 }}
+              initial={{ opacity: 0, scale: 0.96 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-6 hidden md:block"
             >
-              <a
-                href="/cv/Heshan_Yatigammana.pdf"
-                download
-                className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-xl shadow-lg shadow-blue-600/20 transition duration-300 transform hover:-translate-y-1"
-              >
-                <FaDownload className="text-xl" />
-                Download CV
-              </a>
+              <div className="relative w-full h-[460px] bg-transparent overflow-visible">
+                <iframe
+                  src="https://my.spline.design/interactivekeyboardbyabhinand-rW8lkcpJAyu3XvtKYzwG2g8h/"
+                  frameBorder="0"
+                  width="100%"
+                  height="100%"
+                  title="Interactive 3D Keyboard"
+                  style={{
+                    border: "none",
+                    background: "transparent",
+                    colorScheme: "normal",
+                  }}
+                />
+              </div>
             </motion.div>
           </div>
-
-          {/* 3D Model (Right Side, hidden on mobile) */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            className="order-1 lg:order-2 hidden md:block"
-            style={{ overflow: "visible" }}
-          >
-            <div className="w-full h-[600px] overflow-visible">
-              <iframe
-                src="https://my.spline.design/interactivekeyboardbyabhinand-rW8lkcpJAyu3XvtKYzwG2g8h/"
-                frameBorder="0"
-                width="110%"
-                height="110%"
-                title="Interactive Keyboard 3D Model"
-                style={{
-                  minHeight: "600px",
-                  transform: "scale(1.1)",
-                  marginLeft: "-5%",
-                  overflow: "visible",
-                  position: "relative",
-                }}
-              />
-            </div>
-          </motion.div>
         </div>
       </div>
     </section>
   );
-};
-
-export default Resume;
+}

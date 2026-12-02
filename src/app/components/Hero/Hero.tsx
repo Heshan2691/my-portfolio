@@ -1,208 +1,203 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import gsap from "gsap";
-import styles from "./Hero.module.css";
-import ParticleBackground from "../ParticleBackground";
+import { ArrowRight, Download, Sparkles, ChevronDown } from "lucide-react";
+import { FaGithub, FaLinkedin, FaMedium, FaEnvelope } from "react-icons/fa";
 
 const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08 } },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 12 },
+  hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    y: 0,
-    transition: { type: "spring" as const, stiffness: 70, damping: 12 },
+    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
   },
 };
 
+const item = {
+  hidden: { opacity: 0, y: 18 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
+
+const socials = [
+  {
+    label: "GitHub",
+    href: "https://github.com/Heshan2691",
+    icon: FaGithub,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/heshan-yatigammana-a67208283/",
+    icon: FaLinkedin,
+  },
+  {
+    label: "Medium",
+    href: "https://medium.com/@heshanmaduwantha2020",
+    icon: FaMedium,
+  },
+  {
+    label: "Email",
+    href: "mailto:heshanmaduwantha2020@gmail.com",
+    icon: FaEnvelope,
+  },
+];
+
 export default function Hero() {
-  const innerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    // Respect reduced-motion preference
-    const reduce =
-      typeof window !== "undefined" &&
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-
-    const el = innerRef.current;
-    if (!el) return;
-
-    const onMove = (e: MouseEvent) => {
-      const { innerWidth: w, innerHeight: h } = window;
-      const x = (e.clientX - w / 2) / (w / 2);
-      const y = (e.clientY - h / 2) / (h / 2);
-      gsap.to(el, {
-        rotateX: y * -4,
-        rotateY: x * 6,
-        transformPerspective: 800,
-        duration: 0.6,
-        ease: "power2.out",
-      });
-    };
-
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
-
   return (
-    <section className={styles.hero} aria-label="Intro">
-      {/* Removed unused spline-viewer script */}
+    <section
+      id="hero"
+      aria-label="Introduction"
+      className="relative min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 overflow-hidden"
+    >
+      <div className="max-w-6xl mx-auto w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          {/* Left Column: Copy & Actions */}
+          <motion.div
+            variants={container}
+            initial="hidden"
+            animate="show"
+            className="lg:col-span-7 flex flex-col items-start text-left"
+          >
+            {/* Status Pill */}
+            <motion.div variants={item} className="mb-6">
+              <span className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-mono tracking-wide text-sky-300 bg-sky-500/10 border border-sky-400/25 backdrop-blur-md">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                </span>
+                Available for Software Engineering &amp; AI Roles
+              </span>
+            </motion.div>
 
-      {/* Flex container for left content and right robot */}
-      <div className={styles.heroContent}>
-        {/* Foreground content (left) */}
-        <motion.div
-          ref={innerRef}
-          className={styles.inner}
-          variants={container}
-          initial="hidden"
-          animate="show"
-        >
-          <motion.p className="text-lg font-medium" variants={item}>
-            Hi, I&apos;m
-          </motion.p>
+            {/* Name */}
+            <motion.h1
+              variants={item}
+              className="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.06] text-white"
+            >
+              Heshan{" "}
+              <span className="text-gradient-cyber">Yatigammana</span>
+            </motion.h1>
 
-          <motion.h1 className={styles.title} variants={item}>
-            Heshan Yatigammana
-          </motion.h1>
+            {/* Role */}
+            <motion.div
+              variants={item}
+              className="mt-4 flex items-center gap-2 text-lg sm:text-xl font-medium text-zinc-300"
+            >
+              <Sparkles className="w-4 h-4 text-sky-400 shrink-0" />
+              <span>Software Engineer | AI, Cloud &amp; DevOps Enthusiast</span>
+            </motion.div>
 
-          <motion.h2 className={styles["subtitle-role"]} variants={item}>
-            Software Engineering & AI Enthusiast
-          </motion.h2>
+            {/* Subtitle */}
+            <motion.p
+              variants={item}
+              className="mt-5 text-base sm:text-lg text-zinc-400 leading-relaxed max-w-xl"
+            >
+              I architect and build resilient full-stack applications,
+              intelligent AI-powered workflows, and refined digital experiences
+              that bridge engineering precision with human-centered design.
+            </motion.p>
 
-          <motion.p className={styles.subtitle} variants={item}>
-            Transforming ideas into elegant digital solutions. Driven by
-            curiosity and committed to creating impactful experiences that
-            bridge technology and human needs.
-          </motion.p>
-
-          <motion.div className={styles.cta} variants={item}>
-            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+            {/* CTA Buttons */}
+            <motion.div
+              variants={item}
+              className="mt-8 flex flex-wrap items-center gap-3.5 w-full sm:w-auto"
+            >
               <a
-                className={`${styles.primaryBtn} w-full sm:w-auto text-base py-3 px-6 rounded-xl`}
+                href="#projects"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-medium text-slate-950 bg-gradient-to-r from-sky-300 via-sky-400 to-indigo-400 hover:brightness-110 shadow-[0_0_30px_-6px_rgba(56,189,248,0.65)] transition-all w-full sm:w-auto"
+              >
+                Explore Projects
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              </a>
+
+              <a
                 href="/cv/Heshan_Yatigammana.pdf"
                 download
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-medium text-zinc-100 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-sky-400/35 backdrop-blur-md transition-all w-full sm:w-auto"
               >
-                Download Resume
+                <Download className="w-4 h-4 text-sky-400" />
+                Download CV
               </a>
-              <a
-                className={`${styles.secondaryBtn} w-full sm:w-auto text-base py-3 px-6 rounded-xl`}
-                href="#contact"
-              >
-                Let’s Connect
-              </a>
-            </div>
+            </motion.div>
+
+            {/* Social Links & Quick Meta */}
+            <motion.div
+              variants={item}
+              className="mt-10 pt-8 border-t border-white/[0.07] w-full flex flex-wrap items-center justify-between gap-6"
+            >
+              <div className="flex items-center gap-2.5" aria-label="Social Links">
+                {socials.map(({ label, href, icon: Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel={
+                      href.startsWith("mailto:")
+                        ? undefined
+                        : "noopener noreferrer"
+                    }
+                    aria-label={label}
+                    className="w-10 h-10 rounded-xl bg-white/[0.03] hover:bg-sky-500/15 border border-white/[0.08] hover:border-sky-400/40 flex items-center justify-center text-zinc-400 hover:text-sky-300 transition-all"
+                  >
+                    <Icon className="w-4 h-4" />
+                  </a>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-4 font-mono text-xs text-zinc-500">
+                <span>UoM IT &apos;27</span>
+                <span className="w-1 h-1 rounded-full bg-zinc-700" />
+                <span>Sri Lanka (UTC+5:30)</span>
+              </div>
+            </motion.div>
           </motion.div>
 
+          {/* Right Column: Interactive 3D Robot (blends directly into background) */}
           <motion.div
-            className={styles.socialLinks}
-            variants={item}
-            aria-label="Social Links"
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+            className="lg:col-span-5 hidden md:block"
           >
-            <a
-              href="https://www.linkedin.com/in/heshan-yatigammana-a67208283/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-              </svg>
-            </a>
-            <a
-              href="https://github.com/Heshan2691"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-              </svg>
-            </a>
-            <a
-              href="https://medium.com/@heshanmaduwantha2020"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Medium"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M2.846 6.887c.03-.295-.083-.586-.303-.784l-2.24-2.7v-.403h6.958l5.378 11.795 4.728-11.795h6.633v.403l-1.916 1.837c-.165.126-.247.333-.213.538v13.498c-.034.204.048.411.213.537l1.871 1.837v.403h-9.412v-.403l1.939-1.882c.19-.19.19-.246.19-.537v-10.91l-5.389 13.688h-.728l-6.275-13.688v9.174c-.052.385.076.774.347 1.052l2.521 3.058v.404h-7.148v-.404l2.521-3.058c.27-.279.39-.67.325-1.052v-10.608z" />
-              </svg>
-            </a>
-            <a href="mailto:heshanmaduwantha2020@gmail.com" aria-label="Email">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z" />
-              </svg>
-            </a>
-          </motion.div>
-
-          <div className={styles.scrollHint} aria-hidden="true">
-            <span>Scroll</span>
-            <div className={styles.mouse}>
-              <div className={styles.wheel} />
+            <div className="relative w-full h-[480px] lg:h-[540px] bg-transparent">
+              <iframe
+                src="https://my.spline.design/genkubgreetingrobot-3KeTfQO7TZbJPRpHjBz1fKHj/"
+                frameBorder="0"
+                width="100%"
+                height="100%"
+                style={{
+                  border: "none",
+                  background: "transparent",
+                  colorScheme: "normal",
+                }}
+                allowFullScreen
+                title="Interactive 3D Greeting Robot"
+              />
             </div>
-          </div>
-        </motion.div>
-
-        {/* Greeting robot iframe (right, hidden on mobile) */}
-        <div className={`${styles.splineWrapper} hidden md:block`}>
-          <iframe
-            src="https://my.spline.design/genkubgreetingrobot-3KeTfQO7TZbJPRpHjBz1fKHj/"
-            frameBorder="0"
-            width="100%"
-            height="100%"
-            style={{
-              border: "none",
-              minHeight: "400px",
-              borderRadius: "2rem",
-              background: "transparent",
-            }}
-            allowFullScreen
-            title="Greeting Robot"
-          ></iframe>
+          </motion.div>
         </div>
 
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 10,
-            pointerEvents: "none",
-          }}
+        {/* Minimal Scroll Indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.9, duration: 0.6 }}
+          className="hidden sm:flex justify-center mt-14 lg:mt-16"
         >
-          <ParticleBackground />
-        </div>
+          <a
+            href="#about"
+            aria-label="Scroll to About section"
+            className="inline-flex flex-col items-center gap-1.5 text-zinc-500 hover:text-sky-400 transition-colors"
+          >
+            <span className="font-mono text-[10px] uppercase tracking-[0.25em]">
+              Scroll
+            </span>
+            <ChevronDown className="w-4 h-4 animate-bounce" />
+          </a>
+        </motion.div>
       </div>
     </section>
   );
