@@ -32,9 +32,9 @@ export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY?.trim();
     if (publicKey) {
-      emailjs.init(publicKey);
+      emailjs.init({ publicKey });
     }
   }, []);
 
@@ -51,21 +51,32 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setFormFeedback({ type: "", message: "" });
 
     try {
-      if (!formRef.current) {
-        throw new Error("Form reference is missing");
-      }
-
-      const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-      const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+      const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID?.trim();
+      const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID?.trim();
+      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY?.trim();
 
       if (!serviceId || !templateId || !publicKey) {
-        throw new Error("Missing EmailJS configuration");
+        throw new Error(
+          "EmailJS environment variables are missing. Please check NEXT_PUBLIC_EMAILJS_* in Vercel Settings."
+        );
       }
 
-      await emailjs.sendForm(serviceId, templateId, formRef.current, publicKey);
+      const templateParams = {
+        from_name: formState.name,
+        from_email: formState.email,
+        name: formState.name,
+        email: formState.email,
+        sender_email: formState.email,
+        reply_to: formState.email,
+        to_name: "Heshan",
+        subject: `New Contact from ${formState.name} (${formState.email})`,
+        message: formState.message,
+      };
+
+      await emailjs.send(serviceId, templateId, templateParams, { publicKey });
 
       setFormFeedback({
         type: "success",
@@ -73,18 +84,27 @@ export default function Contact() {
           "Your message has been sent successfully! I'll get back to you soon.",
       });
       setFormState({ name: "", email: "", message: "" });
-    } catch (error) {
-      console.error("Failed to send email:", error);
+    } catch (error: unknown) {
+      const errObj = error as { status?: number; text?: string; message?: string };
+      console.error("EmailJS send failed:", {
+        status: errObj?.status,
+        text: errObj?.text,
+        message: errObj?.message,
+        error,
+      });
+
+      const detail = errObj?.text || errObj?.message;
       setFormFeedback({
         type: "error",
-        message:
-          "Sorry, there was a problem sending your message. Please try again or email me directly.",
+        message: detail
+          ? `Unable to send message (${detail}). You can also email me directly at heshanmaduwantha2020@gmail.com.`
+          : "Sorry, there was a problem sending your message. Please try again or email me directly.",
       });
     } finally {
       setIsSubmitting(false);
       setTimeout(() => {
         setFormFeedback({ type: "", message: "" });
-      }, 5500);
+      }, 8000);
     }
   };
 
